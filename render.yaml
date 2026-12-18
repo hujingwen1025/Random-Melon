@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: random-melon
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    preDeployCommand: npm run migrate
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: random-melon-db
+          property: connectionString
+      - key: APP_ORIGIN
+        sync: false
+      - key: CAP_SECRET
+        generateValue: true
+      - key: RANDOM_ORG_API_KEY
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+  - type: worker
+    name: random-melon-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: sh -c 'npm run migrate && npm run worker'
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: random-melon-db
+          property: connectionString
+      - key: RANDOM_ORG_API_KEY
+        fromService:
+          type: web
+          name: random-melon
+          envVarKey: RANDOM_ORG_API_KEY
+databases:
+  - name: random-melon-db
+    databaseName: melon
+    user: melon
