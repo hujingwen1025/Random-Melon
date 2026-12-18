@@ -70,3 +70,11 @@ Monitor queue latency, failed requests, worker logs and RANDOM.ORG account quota
 ## Third-party assets
 
 Cap widget/core and its WebAssembly modules are open source; pako is MIT licensed. Fonts are locally bundled Gabarito and Manrope under their included SIL Open Font Licenses. See `THIRD_PARTY_NOTICES.md` and `public/cap/` for runtime asset licenses.
+
+## Activity privacy and dice display
+
+The public live feed broadcasts only action metadata, such as someone rolling dice or flipping a coin. Results, individual rolls, contribution comparisons and attribution IDs are excluded, including when older stored events are replayed. Private result/history endpoints and explicitly shared receipts still show their intended outcomes.
+
+Six-sided dice use visual pip faces. Other die sizes use faceted numbered faces. Multiple dice are shown individually in results, history and shared receipts, with screen-reader labels identifying each roll.
+
+After updating these files, rebuild both services with `docker compose up -d --build web worker`.

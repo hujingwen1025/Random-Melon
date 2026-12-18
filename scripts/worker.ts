@@ -1,3 +1,4 @@
+import { publicActivity } from '../lib/activity';
 import { pool, transaction } from '../lib/db';
 import { entropy } from '../lib/entropy';
 import { sha, mix, draw, type Draw } from '../lib/rng';
@@ -38,7 +39,7 @@ while(!stopped) {
     const receipt={...result,contributionId:contribution};
     await db.query('UPDATE chain SET hash=$1,input_hash=$2,contribution_id=$3,version=version+1 WHERE id=1',[next,input,contribution]);
     await db.query("UPDATE jobs SET status='complete',result=$2,completed_at=now() WHERE id=$1",[job.id,receipt]);
-    const event={action:job.action,kind:job.payload.kind??'contribution',...(job.payload.kind==='choice'?{}:result),contributionId:contribution};
+    const event=publicActivity({action:job.action,kind:job.payload.kind});
     await db.query('INSERT INTO events(job_id,data) VALUES($1,$2)',[job.id,event]);
    });
   } catch { await pool.query("UPDATE jobs SET status='failed',error='Fresh randomness is unavailable. Please try again later.',completed_at=now() WHERE id=$1 AND status!='complete'",[job.id]); }

@@ -62,3 +62,11 @@ This smoke is specifically for an isolated deployment without a key; it delibera
 No live RANDOM.ORG API key was supplied. Successful upstream behavior was tested using isolated response fixtures; live account authentication, quota and paid-service availability have not been verified. Set your own key before generating real outcomes. The Render blueprint is supplied but has not been deployed. The disclaimer informs visitors; it cannot establish legal compliance worldwide. Operator/contact details and market-specific legal review remain deployment responsibilities.
 
 Screenshots from the rendered Hallmark check are in `.hallmark/shots/`. The finish review ran in-thread, following the Codex harness guidance; field contrast and mobile navigation wrapping were corrected and confirmed by the clean rendered sweep.
+
+## Activity privacy and dice display update
+
+- 22 unit/regression tests passed; the 7 database integration tests were not rerun for this update.
+- Production build and TypeScript checks passed.
+- New SSE regression confirms old events containing outcomes are sanitized before transmission, rather than merely hidden in the UI.
+- New mobile browser test confirms action-only feed labels, pip faces, multiple dice, nonstandard faceted faces, no horizontal overflow, and clean Axe accessibility results.
+- Hallmark static check: 0 FAIL, 0 REFLEX, 0 WARN.

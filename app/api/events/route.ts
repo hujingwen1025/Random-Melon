@@ -1,3 +1,4 @@
+import { publicActivity } from '../../../lib/activity';
 import { pool } from '../../../lib/db';
 export const dynamic='force-dynamic';
 export async function GET(request:Request) {
@@ -9,7 +10,7 @@ export async function GET(request:Request) {
  request.signal.addEventListener('abort',()=>{closed=true;});
  try { while(!closed) {
  const rows=(await pool.query('SELECT id,data,created_at FROM events WHERE id>$1 ORDER BY id LIMIT 100',[after])).rows;
- for(const row of rows) { controller.enqueue(encoder.encode('id: '+row.id+'\ndata: '+JSON.stringify(row)+'\n\n')); after=Number(row.id); }
+ for(const row of rows) { controller.enqueue(encoder.encode('id: '+row.id+'\ndata: '+JSON.stringify({id:row.id,created_at:row.created_at,data:publicActivity(row.data)})+'\n\n')); after=Number(row.id); }
  controller.enqueue(encoder.encode(': heartbeat\n\n'));
  await new Promise(r=>setTimeout(r,1500));
  }} catch { /* Browser reconnects using its last event ID. */ } finally { try{controller.close();}catch{} }
