@@ -1,0 +1,13 @@
+{
+  "findings": {
+    "initialProject": "Empty repository; no framework, assets or design system existed"
+  },
+  "preserve": [],
+  "introduce": [
+    "Next.js",
+    "watermelon palette",
+    "Gabarito and Manrope",
+    "app screen",
+    "working comparison"
+  ]
+}
