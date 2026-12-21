@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Random Melon</title>
+  <rect width="512" height="512" fill="#124b35"/>
+  <g id="melon-mark">
+    <path d="M64 160H448A192 192 0 0 1 64 160Z" fill="#83bd68"/>
+    <path d="M76 160H436A180 180 0 0 1 76 160Z" fill="#edf1ce"/>
+    <path d="M92 160H420A164 164 0 0 1 92 160Z" fill="#ff877e"/>
+    <path d="M0-18C-14 0-12 16 0 16S14 0 0-18Z" transform="translate(174 216) rotate(-32)" fill="#163e2d"/>
+    <path d="M0-18C-14 0-12 16 0 16S14 0 0-18Z" transform="translate(256 260)" fill="#163e2d"/>
+    <path d="M0-18C-14 0-12 16 0 16S14 0 0-18Z" transform="translate(338 216) rotate(32)" fill="#163e2d"/>
+  </g>
+</svg>

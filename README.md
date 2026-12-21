@@ -78,3 +78,11 @@ The public live feed broadcasts only action metadata, such as someone rolling di
 Six-sided dice use visual pip faces. Other die sizes use faceted numbered faces. Multiple dice are shown individually in results, history and shared receipts, with screen-reader labels identifying each roll.
 
 After updating these files, rebuild both services with `docker compose up -d --build web worker`.
+
+## Browser and mobile app icons
+
+`app/icon.svg` is the editable Random Melon watermelon logo. The browser favicon includes 16px, 32px and 48px frames. The Apple touch icon is 180px, and the web app manifest supplies 192px and 512px icons plus a safe-area maskable icon for Android. Mobile launches use the Random Melon name and a matching green theme.
+
+To regenerate PNG/ICO assets after editing the SVG, run `npm run icons:generate`. Final icons are checked into the project; production does not generate them at runtime or depend on an external image service.
+
+Rebuild the Docker image when deploying the icons. In Dockhand, enable Build images on deploy. Browsers may retain older favicons; refresh the site, and remove/re-add an existing home-screen shortcut if it continues showing the old icon. Installation and Add to Home Screen options depend on the browser; offline mode is not provided.
