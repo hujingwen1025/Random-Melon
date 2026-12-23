@@ -11,6 +11,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U melon -d melon"]
       interval: 5s
       retries: 10
+
   migrate:
     image: random-melon:local
     build: .
@@ -19,16 +20,22 @@ services:
       DATABASE_URL: postgres://melon:${POSTGRES_PASSWORD}@db:5432/melon
       RANDOM_ORG_API_KEY: ${RANDOM_ORG_API_KEY:-}
       CAP_SECRET: ${CAP_SECRET:?Set CAP_SECRET in .env}
-      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
-      COOKIE_SECURE: ${COOKIE_SECURE:-false}
-      TRUST_PROXY: ${TRUST_PROXY:-false}
+      APP_ORIGIN: ${APP_ORIGIN:-https://randommelon.williamhu.tech}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      TRUST_PROXY: ${TRUST_PROXY:-true}
     depends_on:
       db:
         condition: service_healthy
+
   web:
     image: random-melon:local
+    container_name: random-melon-web
     build: .
-    ports: ["${PORT:-3000}:3000"]
+    expose:
+      - "3000"
+    networks:
+      - default
+      - proxy-net
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
@@ -39,6 +46,7 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+
   worker:
     image: random-melon:local
     build: .
@@ -48,5 +56,11 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+
 volumes:
   melon-data:
+
+networks:
+  default:
+  proxy-net:
+    external: true
